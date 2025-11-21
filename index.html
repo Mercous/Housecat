@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приют для животных "Кошкин Дом" | Благовещенск</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Кошкин Дом</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="nav">
+                <a href="#animals" class="nav-link">Наши питомцы</a>
+                <a href="#about" class="nav-link">О приюте</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Mobile Navigation -->
+            <nav class="mobile-nav" id="mobileNav">
+                <a href="#animals" class="mobile-nav-link">Наши питомцы</a>
+                <a href="#about" class="mobile-nav-link">О приюте</a>
+                <a href="#contact" class="mobile-nav-link">Контакты</a>
+            </nav>
+        </div>
+        
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Подари дом верному другу</h1>
+                <p class="hero-subtitle">Каждое животное заслуживает любящую семью. Найдите своего питомца в приюте Благовещенска.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="findFriendBtn">
+                        <i class="fas fa-search"></i>
+                        Найти друга
+                    </button>
+                    <button class="btn btn-secondary" id="helpBtn">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        Помочь приюту
+                    </button>
+                </div>
+            </div>
+            <div class="hero-animals">
+                <div class="animal-shape cat">
+                    <i class="fas fa-cat"></i>
+                </div>
+                <div class="animal-shape dog">
+                    <i class="fas fa-dog"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Animals Section -->
+    <section class="animals-section" id="animals">
+        <div class="container">
+            <h2 class="section-title">Наши питомцы</h2>
+            <p class="section-subtitle">Они ждут, когда вы заберете их домой</p>
+<div class="filters">
+    <button class="filter-btn active" data-filter="all">
+        <i class="fas fa-paw"></i>
+        Все
+    </button>
+    <button class="filter-btn" data-filter="cat">
+        <i class="fas fa-cat"></i>
+        Кошки
+    </button>
+    <button class="filter-btn" data-filter="dog">
+        <i class="fas fa-dog"></i>
+        Собаки
+    </button>
+    
+    <!-- Расширенные фильтры -->
+    <div class="advanced-filters">
+        <div class="filter-group">
+            <label>Возраст:</label>
+            <select class="filter-select" id="ageFilter">
+                <option value="all">Любой возраст</option>
+                <option value="young">До 1 года</option>
+                <option value="adult">1-5 лет</option>
+                <option value="senior">Старше 5 лет</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label>Характер:</label>
+            <select class="filter-select" id="temperamentFilter">
+                <option value="all">Любой характер</option>
+                <option value="calm">Спокойный</option>
+                <option value="active">Активный</option>
+                <option value="playful">Игривый</option>
+                <option value="friendly">Дружелюбный</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label>Пол:</label>
+            <select class="filter-select" id="genderFilter">
+                <option value="all">Любой пол</option>
+                <option value="male">Мальчик</option>
+                <option value="female">Девочка</option>
+            </select>
+        </div>
+        
+        <button class="btn btn-outline" id="resetFilters">
+            <i class="fas fa-redo"></i>
+            Сбросить
+        </button>
+    </div>
+</div>
+
+            <div class="animals-grid" id="animals-container">
+            </div>
+<div class="pagination-controls">
+    <div class="pagination-info" id="paginationInfo"></div>
+    <div class="pagination-buttons">
+        <button class="btn btn-outline pagination-btn" id="prevPage">
+            <i class="fas fa-chevron-left"></i>
+            Назад
+        </button>
+        <div class="page-numbers" id="pageNumbers"></div>
+        <button class="btn btn-outline pagination-btn" id="nextPage">
+            Вперед
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Приют "Кошкин Дом"</h2>
+                    <p>Мы уже более 5 лет помогаем бездомным животным обрести новый дом и любящую семью. Наш приют - это временный дом для тех, кто потерял своих хозяев или родился на улице.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-text">Спасенных животных</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-text">Обретенных семей</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-text">Лет работы</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-home"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Приходите в гости</h2>
+            <p class="section-subtitle">Мы всегда рады новым друзьям и помощникам</p>
+            
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Адрес</h3>
+                    <p>г. Благовещенск,<br>ул. Доброходова, 10</p>
+                    <button class="btn btn-outline" id="visitBtn">
+                        <i class="fas fa-directions"></i>
+                        Как добраться
+                    </button>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00<br>Сб-Вс: 10:00 - 16:00</p>
+                    <button class="btn btn-outline" id="callBtn">
+                        <i class="fas fa-phone"></i>
+                        Позвонить
+                    </button>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Помощь</h3>
+                    <p>Нужны корм, лекарства или ваше время</p>
+                    <button class="btn btn-outline" id="helpBtn2">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        Помочь
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        Кошкин Дом
+                    </div>
+                    <p>Приют для бездомных животных в Благовещенске</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Быстрые ссылки</h4>
+                    <a href="#animals">Наши питомцы</a>
+                    <a href="#about">О приюте</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2016 Приют "Кошкин Дом". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div id="callModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-phone"></i>
+            </div>
+            <h3>Позвонить в приют</h3>
+            <p>Мы ждем вашего звонка с 9:00 до 18:00</p>
+            <div class="phone-number">+7 (4162) 123-456</div>
+            <button class="btn btn-primary" id="copyPhoneBtn">
+                <i class="fas fa-copy"></i>
+                Скопировать номер
+            </button>
+        </div>
+    </div>
+
+    <div id="visitModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Как добраться</h3>
+            <p>г. Благовещенск, ул. Доброходова, 10</p>
+            <div class="shelter-image">
+                <img src="images/shelter.jpg" alt="Фото приюта" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-fallback">
+                    <i class="fas fa-home"></i>
+                    <p>Фото приюта</p>
+                </div>
+            </div>
+            <button class="btn btn-primary">
+                <i class="fas fa-external-link-alt"></i>
+                Открыть в Яндекс.Картах
+            </button>
+        </div>
+    </div>
+
+    <div id="requisitesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>Реквизиты для помощи</h3>
+            <p>Ваша помощь очень важна для наших питомцев</p>
+            
+            <div class="requisites-list">
+                <div class="requisite-item">
+                    <div class="requisite-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="requisite-info">
+                        <strong>Сбербанк</strong>
+                        <div class="requisite-number">2202 2050 3255 1212</div>
+                        <small>Иванов Иван Иванович</small>
+                    </div>
+                    <button class="copy-btn" id="copyCardBtn">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                
+                <div class="requisite-item">
+                    <div class="requisite-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="requisite-info">
+                        <strong>QR-код для перевода</strong>
+                        <div class="qr-code">
+                            <img src="images/qr-code.jpg" alt="QR-код" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="qr-fallback">QR-код будет здесь</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="requisite-item">
+                    <div class="requisite-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="requisite-info">
+                        <strong>Другие способы</strong>
+                        <div class="requisite-text">Тинькофф: 5536 9138 3597 4567</div>
+                        <div class="requisite-text">Наличные в приюте</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-note">
+                <i class="fas fa-info-circle"></i>
+                <small>Все средства идут на корм, лечение и содержание животных</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
